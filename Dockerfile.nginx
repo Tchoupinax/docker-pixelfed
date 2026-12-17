@@ -1,7 +1,7 @@
-FROM debian:trixie-20261104-slim
+FROM debian:trixie-20261123-slim
 
 ARG PHP_VERSION=8.5
-ARG PHP_MIN_VERSION=8.5.13
+ARG PHP_MIN_VERSION=8.5.14
 ENV PHP_VERSION=${PHP_VERSION} \
   PHP_MIN_VERSION=${PHP_MIN_VERSION} \
   COMPOSER_HOME=/var/www/.composer \
@@ -12,19 +12,19 @@ ENV PHP_VERSION=${PHP_VERSION} \
 
 WORKDIR /var/www/
 
-COPY --from=composer:2.11.2 /usr/bin/composer /usr/local/bin/composer
+COPY --from=composer:2.11.4 /usr/bin/composer /usr/local/bin/composer
 COPY keys/deb.sury.org-php.gpg /usr/share/keyrings/deb.sury.org-php.gpg
 
 RUN set -eux; \
   printf '%s\n' \
     'Types: deb' \
-    'URIs: http://snapshot.debian.org/archive/debian/20261121T144936Z' \
+    'URIs: http://snapshot.debian.org/archive/debian/20261217T144019Z' \
     'Suites: trixie' \
     'Components: main' \
     'Check-Valid-Until: no' \
     '' \
     'Types: deb' \
-    'URIs: http://snapshot.debian.org/archive/debian-security/20261121T144936Z' \
+    'URIs: http://snapshot.debian.org/archive/debian-security/20261217T144019Z' \
     'Suites: trixie-security' \
     'Components: main' \
     'Check-Valid-Until: no' \
