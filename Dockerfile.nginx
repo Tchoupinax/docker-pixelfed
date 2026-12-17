@@ -1,3 +1,13 @@
+# Pixelfed no longer ships built frontend assets; build them here (needs node >=24)
+FROM node:24-trixie-slim AS assets
+ARG BRANCH=dev
+WORKDIR /src
+ADD https://github.com/pixelfed/pixelfed/tarball/${BRANCH} /tmp/pixelfed.tgz
+RUN --mount=type=cache,target=/root/.npm \
+  tar xzf /tmp/pixelfed.tgz --strip-components=1 \
+  && npm ci --no-audit --no-fund \
+  && npm run build
+
 FROM debian:trixie-20261123-slim
 
 ARG PHP_VERSION=8.6
@@ -93,6 +103,7 @@ RUN curl -fsSL "https://github.com/pixelfed/pixelfed/tarball/${BRANCH}" \
       database/migrations/2026_02_20_144107_fix_passport_key_permissions.php; \
   fi
 
+COPY --from=assets /src/public/build /var/www/public/build
 COPY nginx.conf start.nginx.sh /var/www/contrib/docker/
 COPY php.production.ini "/etc/php/${PHP_VERSION}/fpm/php.ini"
 

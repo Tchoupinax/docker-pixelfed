@@ -20,6 +20,14 @@ In addition to [the environment variables supported by PixelFed](https://docs.pi
 | APP_DOMAIN | Server name/domain for nginx configuration | - |
 | ENABLE_HORIZON | Enable Laravel Horizon queue worker in the container. By default, it is expected to be run elsewhere. | false |
 
+## Building locally
+
+```sh
+./build.sh              # dev branch -> docker-pixelfed:dev-nginx
+./build.sh v0.16.0-beta1
+./build.sh dev --push    # amd64+arm64 -> ghcr.io/tchoupinax/docker-pixelfed:dev-nginx
+```
+
 ## Maintainer
 
 Matt Kulka <matt@lqx.net>
