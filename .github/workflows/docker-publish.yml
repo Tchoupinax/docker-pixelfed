@@ -30,15 +30,15 @@ jobs:
     strategy:
       matrix:
         include:
-          # dev and v0.15.x require php ^8.4|^8.5. 8.5.14 includes the December 2026 security fixes.
+          # dev and v0.16.x declare php ^8.4|^8.5; built on 8.6 with --ignore-platform-req=php. 8.6.1 includes the December 2026 security fixes.
           - branch: dev
             webserver: nginx
-            php: "8.5"
-            php_min: "8.5.14"
-          - branch: v0.15.2
+            php: "8.6"
+            php_min: "8.6.1"
+          - branch: v0.16.0-beta1
             webserver: nginx
-            php: "8.5"
-            php_min: "8.5.14"
+            php: "8.6"
+            php_min: "8.6.1"
 
     runs-on: ubuntu-latest
 

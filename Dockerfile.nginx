@@ -1,7 +1,7 @@
 FROM debian:trixie-20261123-slim
 
-ARG PHP_VERSION=8.5
-ARG PHP_MIN_VERSION=8.5.14
+ARG PHP_VERSION=8.6
+ARG PHP_MIN_VERSION=8.6.1
 ENV PHP_VERSION=${PHP_VERSION} \
   PHP_MIN_VERSION=${PHP_MIN_VERSION} \
   COMPOSER_HOME=/var/www/.composer \
@@ -72,7 +72,7 @@ RUN set -eux; \
     sleep $((attempt * 3)); \
   done; \
   case "${PHP_VERSION}" in \
-    8.4|8.5) ;; \
+    8.4|8.5|8.6) ;; \
     *) echo "unsupported PHP_VERSION ${PHP_VERSION}" >&2; exit 1 ;; \
   esac; \
   if ! php -r 'exit(version_compare(PHP_VERSION, getenv("PHP_MIN_VERSION"), ">=") ? 0 : 1);'; then \
@@ -96,13 +96,14 @@ RUN curl -fsSL "https://github.com/pixelfed/pixelfed/tarball/${BRANCH}" \
 COPY nginx.conf start.nginx.sh /var/www/contrib/docker/
 COPY php.production.ini "/etc/php/${PHP_VERSION}/fpm/php.ini"
 
+# shortcut: pixelfed composer.json caps php at ^8.5, so --ignore-platform-req=php; drop it once upstream allows 8.6
 # for detail why storage is copied this way, pls refer to https://github.com/pixelfed/pixelfed/pull/2137#discussion_r434468862
 RUN --mount=type=cache,target=/var/www/.composer/cache \
   cp "/etc/php/${PHP_VERSION}/fpm/php.ini" "/etc/php/${PHP_VERSION}/cli/php.ini" \
   && cp -r storage storage.skel \
   && cp -r bootstrap bootstrap.skel \
   && cp /var/www/contrib/docker/nginx.conf /etc/nginx \
-  && composer update --with-all-dependencies --no-dev --no-interaction --prefer-dist --optimize-autoloader --no-ansi \
+  && composer update --with-all-dependencies --no-dev --no-interaction --prefer-dist --optimize-autoloader --no-ansi --ignore-platform-req=php \
   && composer audit --no-dev --abandoned=report --no-interaction --no-ansi \
   && rm -rf html && ln -s public html \
   && mkdir -p /var/lib/nginx /run/php-fpm \

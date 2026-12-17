@@ -8,7 +8,7 @@ Images at ghcr.io/mattlqx/docker-pixelfed
 
 Available tags:
 - dev-nginx
-- v0.15.2-nginx
+- v0.16.0-beta1-nginx
 
 ## Environment Variables
 
